@@ -1,0 +1,11 @@
+## Kotlin
+
+[基础用法](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin))
+
+[自定义启动器](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/自定义启动器-(Kotlin))
+
+## Java
+
+[基础用法](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java))
+
+[自定义启动器](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/自定义启动器-(Java))
