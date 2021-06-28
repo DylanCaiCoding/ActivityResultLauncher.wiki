@@ -1,6 +1,8 @@
+Kotlin | [Java](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/自定义启动器-(Java))
+
 可以对项目用到 `startActivityForResult()` 的功能进行封装，方便后续的使用。
 
-下面用一个简单的示例来讲解，跳转到输入文字的页面，点击保存按钮后关闭页面，回调输入的字符串。
+下面用一个简单的示例来讲解：跳转到输入文字的页面，点击保存按钮后关闭页面，回调输入的字符串。
 
 主要有以下两个步骤：
 
@@ -57,7 +59,7 @@ class InputTextLauncher(caller: ActivityResultCaller) :
   BaseActivityResultLauncher<InputTextRequest, String>(caller, InputTextResultContract()) 
 ```
 
-只需这么继承就能使用了。
+实现了启动器类就能使用了。
 
 ```kotlin
 val inputTextRequest = InputTextRequest(
@@ -82,7 +84,7 @@ class InputTextLauncher(caller: ActivityResultCaller) :
 }
 ```
 
-后续使用的代码就更简洁了。
+这样代码就更简洁了。
 
 ```kotlin
 inputTextLauncher.launch(title = "Nickname", hint = "Input the nickname") {
