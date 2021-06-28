@@ -1,6 +1,8 @@
 ### 1. 创建对应的 Launcher 对象
 
-在 Activity 或 Fragment 创建对应的对象，需要注意创建对象的时机需要在 `onStart()` 之前。例如调用拍照：
+在 Activity 或 Fragment 创建对应的对象，需要注意创建对象的时机需要在 `onStart()` 之前。
+
+例如调用拍照：
 
 ```kotlin
 private val takePictureLauncher = TakePictureLauncher(this)
@@ -8,26 +10,25 @@ private val takePictureLauncher = TakePictureLauncher(this)
 
 支持以下功能：
 
-- 请求单个权限——[RequestPermissionLauncher]()
-- 请求多个权限——[RequestMultiplePermissionsLauncher]()
-- 拍照预览，只返回 Bitmap ——[TakePicturePreviewLauncher]()
-- 调用系统相机拍照——[TakePictureLauncher]()
-- 调用系统相机录像——[TakeVideoLauncher]()
-- 选择单个图片、视频、音频，已适配 Android 10 ——[GetContentLauncher]()
-- 选择多个图片、视频、音频，已适配 Android 10 ——[GetMultipleContentsLauncher]()
-- 裁剪图片，已适配 Android 11 ——[CropPictureLauncher]()
-- 创建文档——[CreateDocumentLauncher]()
-- 打开单个文档——[OpenDocumentLauncher]()
-- 打开多个文档——[OpenMultipleDocumentsLauncher]()
-- 打开文档目录——[OpenDocumentTreeLauncher]()
-- 选择联系人——[PickContactLauncher]()
-- 替代 `startActivityForResult()` ——[StartActivityLauncher]()
-- 替代 `startIntentSender()` ——[StartIntentSenderLauncher]()
-- 开启蓝牙——[EnableBluetoothLauncher]()
-- 开启 GPS 定位——[EnableLocationLauncher]()
+- 请求单个权限——[RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求单个权限)
+- 请求多个权限——[RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求多个权限)
+- 调用系统相机拍照预览，只返回 Bitmap ——[TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照预览)
+- 调用系统相机拍照——[TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照)
+- 调用系统相机录像——[TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#录像)
+- 选择单个图片或视频，已适配 Android 10 ——[GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择单个图片或视频)
+- 选择多个图片或视频，已适配 Android 10 ——[GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择多个图片或视频)
+- 裁剪图片，已适配 Android 11 ——[CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#裁剪图片)
+- 打开蓝牙——[EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开蓝牙)
+- 打开定位——[EnableLocationLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开定位)
+- 创建文档——[CreateDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#创建文档)
+- 打开单个文档——[OpenDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开单个文档)
+- 打开多个文档——[OpenMultipleDocumentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开多个文档)
+- 访问目录内容——[OpenDocumentTreeLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#访问目录内容)
+- 选择联系人——[PickContactLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择联系人)
+- 替代 `startActivityForResult()` ——[StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startActivityForResult())
+- 替代 `startIntentSender()` ——[StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startIntentSender())
 
-
-### 2. 调用 Launch 方法
+### 2. 调用对应的 launch 方法
 
 #### 请求单个权限
 
@@ -37,10 +38,10 @@ requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION,
     // 已同意
   },
   onDenied = {
-    // 已彻底拒绝，不会再弹出授权弹框，需要引导用户到设置里授权该权限
+    // 拒绝且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequest = {
-    // 被拒绝了，但是可以弹框解释为什么要获取该权限
+    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
   }
 )
 ```
@@ -55,12 +56,24 @@ requestMultiplePermissionsLauncher.launch(
     // 已全部同意
   },
   onDenied = { deniedList ->
-    // 已彻底拒绝，不会再弹出授权弹框，需要引导用户到设置里授权该权限
+    // 拒绝且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequest = { deniedList ->
-    // 被拒绝了，但是可以弹框解释为什么要获取该权限
+    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
   }
 )
+```
+
+#### 拍照预览
+
+调用系统相册拍照后返回 Bitmap，仅仅用作展示。
+
+```kotlin
+takePicturePreviewLauncher.launch { bitmap ->
+  if (bitmap != null) {
+    imageView.setImageBitmap(bitmap)
+  }
+}
 ```
 
 #### 拍照
@@ -82,18 +95,6 @@ val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, C
 takePictureLauncher.launch(uri) { takeSuccess ->
   if (takeSuccess) {
     // 拍照成功
-  }
-}
-```
-
-#### 拍照预览
-
-调用系统相册拍照后返回 Bitmap，仅仅用作展示。
-
-```kotlin
-takePicturePreviewLauncher.launch { bitmap ->
-  if (bitmap != null) {
-    imageView.setImageBitmap(bitmap)
   }
 }
 ```
@@ -121,7 +122,7 @@ takeVideoLauncher.launch(uri) { takeSuccess ->
 }
 ```
 
-#### 选择图片、视频、音频
+#### 选择单个图片或视频
 
 ```kotlin
 getContentLauncher.launchForImage(
@@ -131,31 +132,140 @@ getContentLauncher.launchForImage(
     }
   },
   onPermissionDenied = {
-    // 已彻底拒绝读取权限，不会再弹出授权弹框，需要引导用户到设置里授权该权限
+    // 拒绝了读取权限且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequestPermission = {
-    // 被拒绝了读取权限，但是可以弹框解释为什么要获取该权限
+    // （可选）拒绝了一次读取权限，可弹框解释为什么要获取该权限
   }
 )
 ```
 
-#### 开启蓝牙
+#### 选择多个图片或视频
+
+```kotlin
+getMultipleContentsLauncher.launchForImage(
+  onActivityResult = { uris, files ->
+    if (file.isNotEmpty()) {
+      // 上传文件等操作后建议把文件删除，调用 file.delete()
+    }
+  },
+  onPermissionDenied = {
+    // 拒绝了读取权限且不再询问，可引导用户到设置里授权该权限
+  },
+  onExplainRequestPermission = {
+    // （可选）拒绝了一次读取权限，可弹框解释为什么要获取该权限
+  }
+)
+```
+
+#### 裁剪图片
+
+```kotlin
+cropPictureLauncher.launch { uri, file ->
+  if (uri != null && file != null) {
+    // 上传文件等操作后建议把文件删除，调用 file.delete()
+  }
+}
+```
+
+#### 打开蓝牙
 
 由于蓝牙功能需要 GPS 定位（到底是不是系统 bug？），除了打开蓝牙，还会需要授权定位权限和确保定位已打开才能正常使用，所以增加以下用法。
 
 ```kotlin
 enableBluetoothLauncher.launchAndEnableLocation(
-  "为保证蓝牙正常使用，请开启定位",  // 手机未开启定位时，会跳转设置页面，并吐司该字符串
+  "为保证蓝牙正常使用，请开启定位",  // 已授权权限但未开启定位，会跳转对应设置页面，并吐司该字符串
   onLocationEnabled= { enabled ->
     if (enabled) {
       // 已开启了蓝牙，并且授权了位置权限和打开了定位
     }
   },
   onPermissionDenied = {
-    // 已彻底拒绝位置权限，不会再弹出授权弹框，需要引导用户到设置里授权该权限
+    // 拒绝了位置权限且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequestPermission = {
-    // 被拒绝了位置权限，但是可以弹框解释为什么要获取该权限
+    // （可选）拒绝了一次位置权限，可弹框解释为什么要获取该权限
   }
 )
+```
+
+#### 打开定位
+
+```kotlin
+enableLocationLauncher.launch { enabled ->
+  if (enabled) {
+    // 已开启定位
+  }
+}
+```
+
+#### 创建文档
+
+```kotlin
+createDocumentLauncher.launch(filename) { uri ->
+  if (uri != null) {
+    // 处理 uri
+  }
+}
+```
+
+#### 打开单个文档
+
+```kotlin
+openDocumentLauncher.launch("application/*") { uri ->
+  if (uri != null) {
+    // 处理 uri
+  }
+}
+```
+
+#### 打开多个文档
+
+```kotlin
+openMultipleDocumentsLauncher.launch("application/*") { uris ->
+  if (uris.isNotEmpty()) {
+    // 处理 uri 列表
+  }
+}
+```
+
+#### 访问目录内容
+
+```kotlin
+openDocumentTreeLauncher.launch { uri ->
+  if (uri != null) {
+    val documentFile = DocumentFile.fromTreeUri(context, uri)
+    // 处理文档文件
+  }
+}
+```
+
+#### 选择联系人
+
+```kotlin
+pickContactLauncher.launch { uri ->
+  if (uri != null) {
+    // 处理 uri
+  }
+}
+```
+
+#### 替代 startActivityForResult()
+
+```kotlin
+startActivityLauncher.launch(intent) { resultCode, data ->
+  if (resultCode == RESULT_OK) {
+    // 处理回调结果
+  }
+}
+```
+
+#### 替代 startIntentSender()
+
+```kotlin
+startIntentSenderLauncher.launch(intentSender, fillInIntent, flagsValues, flagsMask) { resultCode, data ->
+  if (resultCode == RESULT_OK) {
+    // 处理回调结果
+  }
+}
 ```
