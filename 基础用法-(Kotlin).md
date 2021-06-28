@@ -25,8 +25,8 @@ private val takePictureLauncher = TakePictureLauncher(this)
 - 打开多个文档——[OpenMultipleDocumentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开多个文档)
 - 访问目录内容——[OpenDocumentTreeLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#访问目录内容)
 - 选择联系人——[PickContactLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择联系人)
-- 替代 `startActivityForResult()` ——[StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startActivityForResult())
-- 替代 `startIntentSender()` ——[StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startIntentSender())
+- 替代 `startActivityForResult()` ——[StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startActivityForResult)
+- 替代 `startIntentSender()` ——[StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startIntentSender)
 
 ### 2. 调用对应的 launch 方法
 
@@ -124,6 +124,8 @@ takeVideoLauncher.launch(uri) { takeSuccess ->
 
 #### 选择单个图片或视频
 
+选择图片调用 `launchForImage()`，选择视频调用 `launchForVideo()`。
+
 ```kotlin
 getContentLauncher.launchForImage(
   onActivityResult = { uri, file ->
@@ -141,6 +143,8 @@ getContentLauncher.launchForImage(
 ```
 
 #### 选择多个图片或视频
+
+选择图片调用 `launchForImage()`，选择视频调用 `launchForVideo()`。
 
 ```kotlin
 getMultipleContentsLauncher.launchForImage(
