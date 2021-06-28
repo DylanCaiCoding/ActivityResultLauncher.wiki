@@ -1,32 +1,38 @@
-### 1. 创建对应的 Launcher 对象
+Kotlin | [Java](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java))
 
-在 Activity 或 Fragment 创建对应的对象，需要注意创建对象的时机需要在 `onStart()` 之前。
+## 开始使用
 
-例如调用拍照：
+用法只有简单的两步：
+
+### 1. 创建对应功能的 Launcher 对象
+
+在 Activity 或 Fragment 创建对应的对象，需要注意创建对象的时机要在 `onStart()` 之前。
+
+例如创建调用拍照的启动器：
 
 ```kotlin
 private val takePictureLauncher = TakePictureLauncher(this)
 ```
 
-支持以下功能：
+提供以下 Launcher 类：
 
-- 请求单个权限——[RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求单个权限)
-- 请求多个权限——[RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求多个权限)
-- 调用系统相机拍照预览，只返回 Bitmap ——[TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照预览)
-- 调用系统相机拍照——[TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照)
-- 调用系统相机录像——[TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#录像)
-- 选择单个图片或视频，已适配 Android 10 ——[GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择单个图片或视频)
-- 选择多个图片或视频，已适配 Android 10 ——[GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择多个图片或视频)
-- 裁剪图片，已适配 Android 11 ——[CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#裁剪图片)
-- 打开蓝牙——[EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开蓝牙)
-- 打开定位——[EnableLocationLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开定位)
-- 创建文档——[CreateDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#创建文档)
-- 打开单个文档——[OpenDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开单个文档)
-- 打开多个文档——[OpenMultipleDocumentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开多个文档)
-- 访问目录内容——[OpenDocumentTreeLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#访问目录内容)
-- 选择联系人——[PickContactLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择联系人)
-- 替代 `startActivityForResult()` ——[StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startActivityForResult)
-- 替代 `startIntentSender()` ——[StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startIntentSender)
+- [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求单个权限) —— 请求单个权限
+- [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求多个权限) —— 请求多个权限
+- [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照预览) —— 调用系统相机拍照预览，只返回 Bitmap
+- [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照) —— 调用系统相机拍照
+- [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#录像) —— 调用系统相机录像
+- [GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择单个图片或视频) —— 选择单个图片或视频，已适配 Android 10
+- [GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择多个图片或视频) —— 选择多个图片或视频，已适配 Android 10
+- [CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#裁剪图片) —— 裁剪图片，已适配 Android 11
+- [EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开蓝牙) —— 打开蓝牙
+- [EnableLocationLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开定位) —— 打开定位
+- [CreateDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#创建文档) —— 创建文档
+- [OpenDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开单个文档) —— 打开单个文档
+- [OpenMultipleDocumentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开多个文档) —— 打开多个文档
+- [OpenDocumentTreeLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#访问目录内容) —— 访问目录内容
+- [PickContactLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择联系人) —— 选择联系人
+- [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startActivityForResult) —— 替代 `startActivityForResult()`
+- [StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startIntentSender) —— 替代 `startIntentSender()`
 
 ### 2. 调用对应的 launch 方法
 
@@ -83,7 +89,7 @@ takePicturePreviewLauncher.launch { bitmap ->
 ```kotlin
 takePictureLauncher.launch { uri, file ->
   if (uri != null && file != null) {
-    // 上传文件等操作后建议把文件删除，调用 file.delete()
+    // 上传或取消等操作后建议把文件删除，调用 file.delete()
   }
 }
 ```
@@ -106,7 +112,7 @@ takePictureLauncher.launch(uri) { takeSuccess ->
 ```kotlin
 takeVideoLauncher.launch { uri, file ->
   if (uri != null && file != null) {
-    // 上传文件等操作后建议把文件删除，调用 file.delete()
+    // 上传或取消等操作后建议把文件删除，调用 file.delete()
   }
 }
 ```
@@ -150,7 +156,7 @@ getContentLauncher.launchForImage(
 getMultipleContentsLauncher.launchForImage(
   onActivityResult = { uris, files ->
     if (file.isNotEmpty()) {
-      // 上传文件等操作后建议把文件删除，调用 file.delete()
+      // 上传或取消等操作后建议把文件删除，调用 file.delete()
     }
   },
   onPermissionDenied = {
@@ -167,7 +173,7 @@ getMultipleContentsLauncher.launchForImage(
 ```kotlin
 cropPictureLauncher.launch { uri, file ->
   if (uri != null && file != null) {
-    // 上传文件等操作后建议把文件删除，调用 file.delete()
+    // 上传或取消等操作后建议把文件删除，调用 file.delete()
   }
 }
 ```
