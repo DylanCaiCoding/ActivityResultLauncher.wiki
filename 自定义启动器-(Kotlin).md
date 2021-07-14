@@ -52,7 +52,7 @@ class InputTextResultContract : ActivityResultContract<InputTextRequest, String>
 
 #### 2. 实现启动器类
 
-继承 `BaseActivityResultLauncher`，泛型与协议类一致，在构造方法直接传入一个协议类对象。
+继承 `BaseActivityResultLauncher`，泛型与协议类一致，在构造方法直接传入对应的协议类对象。
 
 ```kotlin
 class InputTextLauncher(caller: ActivityResultCaller) :
