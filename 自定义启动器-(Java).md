@@ -23,26 +23,26 @@
 ```java
 public class InputTextRequest {
   @NonNull
-  private final String name;
-  @NonNull
   private final String title;
+  @NonNull
+  private final String hint;
   @Nullable
   private final String value;
 
-  public InputTextRequest(@NonNull String name, @NonNull String title, @Nullable String value) {
-    this.name = name;
+  public InputTextRequest(@NonNull String title, @NonNull String hint, @Nullable String value) {
     this.title = title;
+    this.hint= hint;
     this.value = value;
-  }
-
-  @NonNull
-  public String getName() {
-    return name;
   }
 
   @NonNull
   public String getTitle() {
     return title;
+  }
+
+  @NonNull
+  public String getHint() {
+    return hint;
   }
 
   @Nullable
@@ -57,16 +57,16 @@ public class InputTextRequest {
 
 ```java
 public class InputTextResultContract extends ActivityResultContract<InputTextRequest, String> {
-  public static final String KEY_NAME = "name";
   public static final String KEY_TITLE = "title";
+  public static final String KEY_HINT = "hint";
   public static final String KEY_VALUE = "value";
 
   @NotNull
   @Override
   public Intent createIntent(@NonNull Context context, InputTextRequest input) {
     Intent intent = new Intent(context, InputTextActivity.class);
-    intent.putExtra(KEY_NAME, input.getName());
     intent.putExtra(KEY_TITLE, input.getTitle());
+    intent.putExtra(KEY_HINT, input.getHint());
     intent.putExtra(KEY_VALUE, input.getValue());
     return intent;
   }
@@ -114,13 +114,13 @@ public class InputTextLauncher extends BaseActivityResultLauncher<InputTextReque
     super(caller, new InputTextResultContract());
   }
 
-  public void launch(@NonNull String name, @NonNull String title, @NonNull ActivityResultCallback<String> callback) {
-    launch(name, title, null, callback);
+  public void launch(@NonNull String title, @NonNull String hint, @NonNull ActivityResultCallback<String> callback) {
+    launch(title, hint, null, callback);
   }
 
-  public void launch(@NonNull String name, @NonNull String title, 
+  public void launch(@NonNull String title, @NonNull String hint, 
                      @Nullable String value, @NonNull ActivityResultCallback<String> callback) {
-    launch(new InputTextRequest(name, title, value), callback);
+    launch(new InputTextRequest(title, hint, value), callback);
   }
 }
 ```
