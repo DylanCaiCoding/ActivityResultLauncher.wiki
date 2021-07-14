@@ -11,7 +11,7 @@
 例如创建调用拍照的启动器：
 
 ```java
-private val takePictureLauncher = TakePictureLauncher(this)
+private final TakePictureLauncher takePictureLauncher = new TakePictureLauncher(this);
 ```
 
 提供以下 Launcher 类：
