@@ -18,6 +18,7 @@ private val takePictureLauncher = TakePictureLauncher(this)
 
 - [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求单个权限) —— 请求单个权限
 - [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求多个权限) —— 请求多个权限
+- [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开系统设置的-App-详情页) —— 打开系统设置的 App 详情页
 - [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照预览) —— 调用系统相机拍照预览，只返回 Bitmap
 - [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照) —— 调用系统相机拍照
 - [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#录像) —— 调用系统相机录像
@@ -43,7 +44,7 @@ requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION,
   onGranted = {
     // 已同意
   },
-  onDenied = {
+  onDenied = { settingsLauncher ->
     // 拒绝且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequest = {
@@ -61,13 +62,22 @@ requestMultiplePermissionsLauncher.launch(
   onAllGranted = {
     // 已全部同意
   },
-  onDenied = { deniedList ->
+  onDenied = { deniedList, settingsLauncher ->
     // 拒绝且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequest = { deniedList ->
     // （可选）拒绝了一次，可弹框解释为什么要获取该权限
   }
 )
+```
+
+#### 打开系统设置的 App 详情页
+
+```kotlin
+// appDetailsSettingsLauncher.launch()
+appDetailsSettingsLauncher.launch {
+  // 回调逻辑
+}
 ```
 
 #### 拍照预览
@@ -139,7 +149,7 @@ getContentLauncher.launchForImage(
       // 上传文件等操作后建议把文件删除，调用 file.delete()
     }
   },
-  onPermissionDenied = {
+  onPermissionDenied = { settingsLauncher ->
     // 拒绝了读取权限且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequestPermission = {
@@ -159,7 +169,7 @@ getMultipleContentsLauncher.launchForImage(
       // 上传或取消等操作后建议把文件删除，调用 file.delete()
     }
   },
-  onPermissionDenied = {
+  onPermissionDenied = { settingsLauncher ->
     // 拒绝了读取权限且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequestPermission = {
@@ -190,7 +200,7 @@ enableBluetoothLauncher.launchAndEnableLocation(
       // 已开启了蓝牙，并且授权了位置权限和打开了定位
     }
   },
-  onPermissionDenied = {
+  onPermissionDenied = { settingsLauncher ->
     // 拒绝了位置权限且不再询问，可引导用户到设置里授权该权限
   },
   onExplainRequestPermission = {
