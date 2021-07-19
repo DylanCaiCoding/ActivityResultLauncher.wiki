@@ -18,10 +18,11 @@ private final TakePictureLauncher takePictureLauncher = new TakePictureLauncher(
 
 - [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求单个权限) —— 请求单个权限
 - [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求多个权限) —— 请求多个权限
+- [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开系统设置的-App-详情页) —— 打开系统设置的 App 详情页
 - [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照预览) —— 调用系统相机拍照预览，只返回 Bitmap
 - [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照) —— 调用系统相机拍照
 - [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#录像) —— 调用系统相机录像
-- [GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择单个图片或视频) —— 选择单个图片或视频，已适配 Android 10
+- [PickContentLauncher, GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择单个图片或视频) —— 选择单个图片或视频，已适配 Android 10
 - [GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择多个图片或视频) —— 选择多个图片或视频，已适配 Android 10
 - [CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#裁剪图片) —— 裁剪图片，已适配 Android 11
 - [EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开蓝牙) —— 打开蓝牙
@@ -43,7 +44,7 @@ requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION,
   () -> {
     // 已同意
   },
-  () -> {
+  (settingsLauncher) -> {
     // 拒绝且不再询问，可引导用户到设置里授权该权限
   },
   () -> {
@@ -61,13 +62,22 @@ requestMultiplePermissionsLauncher.launch(
   () -> {
     // 已全部同意
   },
-  (list) -> {
+  (list, settingsLauncher) -> {
     // 拒绝且不再询问，可引导用户到设置里授权该权限
   },
   (list) -> {
     // （可选）拒绝了一次，可弹框解释为什么要获取该权限
   }
 );
+```
+
+#### 打开系统设置的 App 详情页
+
+```java
+// appDetailsSettingsLauncher.launch();
+appDetailsSettingsLauncher.launch(() -> {
+  // 回调逻辑
+});
 ```
 
 #### 拍照预览
@@ -129,6 +139,8 @@ takeVideoLauncher.launch(uri, (takeSuccess) -> {
 
 #### 选择单个图片或视频
 
+有 `PickContentLauncher` 和 `GetContentLauncher` 可供选择，对应 Intent 的 action 分别是 `Intent.ACTION_PICK` 和 `Intent.ACTION_GET_CONTENT`。官方建议用 `Intent.ACTION_GET_CONTENT`，但是会跳转一个 Material Design 的选择文件页面，比较有割裂感通常不符合需求，而 `Intent.ACTION_PICK` 才会跳转相册页面。可以两个都试一下再做选择。
+
 选择图片调用 `launchForImage()`，选择视频调用 `launchForVideo()`。
 
 ```java
@@ -138,7 +150,7 @@ getContentLauncher.launchForImage(
       // 上传文件等操作后建议把文件删除，调用 file.delete()
     }
   },
-  () -> {
+  (settingsLauncher) -> {
     // 拒绝了读取权限且不再询问，可引导用户到设置里授权该权限
   },
   () -> {
@@ -149,6 +161,8 @@ getContentLauncher.launchForImage(
 
 #### 选择多个图片或视频
 
+只有 `GetMultipleContentsLauncher` 可以选择，对应 Intent 的 action 是 `Intent.ACTION_GET_CONTENT`。`Intent.ACTION_PICK` 不支持多选。
+
 选择图片调用 `launchForImage()`，选择视频调用 `launchForVideo()`。
 
 ```java
@@ -158,7 +172,7 @@ getMultipleContentsLauncher.launchForImage(
       // 上传文件等操作后建议把文件删除，调用 file.delete()
     }
   },
-  () -> {
+  (settingsLauncher) -> {
     // 拒绝了读取权限且不再询问，可引导用户到设置里授权该权限
   },
   () -> {
@@ -179,7 +193,7 @@ cropPictureLauncher.launch((uri, file) -> {
 
 #### 打开蓝牙
 
-由于蓝牙功能需要 GPS 定位（到底是不是系统 bug？），除了打开蓝牙，还会需要授权定位权限和确保定位已打开才能正常使用，所以增加以下用法。
+由于蓝牙功能需要 GPS 定位，除了打开蓝牙，还会需要授权定位权限和确保定位已打开才能正常使用，所以增加以下用法。
 
 ```java
 enableBluetoothLauncher.launchAndEnableLocation(
@@ -189,7 +203,7 @@ enableBluetoothLauncher.launchAndEnableLocation(
       // 已开启了蓝牙，并且授权了位置权限和打开了定位
     }
   },
-  () -> {
+  (settingsLauncher) -> {
     // 拒绝了位置权限且不再询问，可引导用户到设置里授权该权限
   },
   () -> {
