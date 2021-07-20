@@ -1,6 +1,6 @@
 [![](https://www.jitpack.io/v/DylanCaiCoding/ActivityResultLauncher.svg)](https://www.jitpack.io/#DylanCaiCoding/ActivityResultLauncher) [![](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/DylanCaiCoding/ActivityResultLauncher/blob/master/LICENSE)
 
-[Activity Result API](https://developer.android.com/training/basics/intents/result>) 是官方用于替代 `startActivityForResult()` 和 `onActivityResult()` 的工具。但是 API 用起来并不是很友好，**所以本库能帮助你在尽可能多的场景用更简洁易用的代码来使用 Activity Result API，并且支持对项目用到 startActivityForResult() 的功能进行封装使用**。
+[Activity Result API](https://developer.android.com/training/basics/intents/result) 是官方用于替代 `startActivityForResult()` 和 `onActivityResult()` 的工具。但是 API 用起来并不是很友好，**所以本库能帮助你在尽可能多的场景用更简洁易用的代码来使用 Activity Result API，并且支持对项目用到 startActivityForResult() 的功能进行封装使用**。
 
 ## Feature
 
