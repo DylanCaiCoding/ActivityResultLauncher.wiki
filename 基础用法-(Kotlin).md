@@ -19,15 +19,15 @@ private val startActivityLauncher = StartActivityLauncher(this)
 | 启动器 | 作用 |
 | --- | --- |
 | [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#完美替代-startActivityForResult) | 完美替代 `startActivityForResult()` |
-| [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求单个权限) | 请求单个权限 |
-| [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求多个权限) | 请求多个权限 |
-| [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开系统设置的-App-详情页) | 打开系统设置的 App 详情页 |
 | [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照预览) | 调用系统相机拍照预览，只返回 Bitmap |
 | [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#拍照) | 调用系统相机拍照 |
 | [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#录像) | 调用系统相机录像 |
 | [PickContentLauncher, GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择单个图片或视频) | 选择单个图片或视频，已适配 Android 10 |
 | [GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择多个图片或视频) | 选择多个图片或视频，已适配 Android 10 |
 | [CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#裁剪图片) | 裁剪图片，已适配 Android 11 |
+| [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求单个权限) | 请求单个权限 |
+| [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求多个权限) | 请求多个权限 |
+| [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开系统设置的-App-详情页) | 打开系统设置的 App 详情页 |
 | [EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开蓝牙) | 打开蓝牙 |
 | [EnableLocationLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开定位) | 打开定位 |
 | [CreateDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#创建文档) | 创建文档 |
@@ -41,54 +41,24 @@ private val startActivityLauncher = StartActivityLauncher(this)
 
 #### 完美替代 startActivityForResult()
 
+跳转 activity 得到回调结果：
+
 ```kotlin
-startActivityLauncher.launch(intent) { resultCode, data ->
+startActivityLauncher.launch<InputTextActivity>(KEY_NAME to "nickname") { resultCode, data ->
   if (resultCode == RESULT_OK) {
+    val value = data?.getStringExtra(KEY_VALUE)
     // 处理回调结果
   }
 }
 ```
 
-#### 请求单个权限
+也可以通过 intent 进行跳转：
 
 ```kotlin
-requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION,
-  onGranted = {
-    // 已同意
-  },
-  onDenied = { settingsLauncher ->
-    // 拒绝且不再询问，可引导用户到设置里授权该权限
-  },
-  onExplainRequest = {
-    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
+startActivityLauncher.launch(intent) { resultCode, data ->
+  if (resultCode == RESULT_OK) {
+    // 处理回调结果
   }
-)
-```
-
-#### 请求多个权限
-
-```kotlin
-requestMultiplePermissionsLauncher.launch(
-  Manifest.permission.ACCESS_FINE_LOCATION,
-  Manifest.permission.READ_EXTERNAL_STORAGE,
-  onAllGranted = {
-    // 已全部同意
-  },
-  onDenied = { deniedList, settingsLauncher ->
-    // 拒绝且不再询问，可引导用户到设置里授权该权限
-  },
-  onExplainRequest = { deniedList ->
-    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
-  }
-)
-```
-
-#### 打开系统设置的 App 详情页
-
-```kotlin
-// appDetailsSettingsLauncher.launch()
-appDetailsSettingsLauncher.launch {
-  // 回调逻辑
 }
 ```
 
@@ -201,6 +171,49 @@ cropPictureLauncher.launch { uri, file ->
   if (uri != null && file != null) {
     // 上传或取消等操作后建议把文件删除，调用 file.delete()
   }
+}
+```
+
+#### 请求单个权限
+
+```kotlin
+requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION,
+  onGranted = {
+    // 已同意
+  },
+  onDenied = { settingsLauncher ->
+    // 拒绝且不再询问，可引导用户到设置里授权该权限
+  },
+  onExplainRequest = {
+    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
+  }
+)
+```
+
+#### 请求多个权限
+
+```kotlin
+requestMultiplePermissionsLauncher.launch(
+  Manifest.permission.ACCESS_FINE_LOCATION,
+  Manifest.permission.READ_EXTERNAL_STORAGE,
+  onAllGranted = {
+    // 已全部同意
+  },
+  onDenied = { deniedList, settingsLauncher ->
+    // 拒绝且不再询问，可引导用户到设置里授权该权限
+  },
+  onExplainRequest = { deniedList ->
+    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
+  }
+)
+```
+
+#### 打开系统设置的 App 详情页
+
+```kotlin
+// appDetailsSettingsLauncher.launch()
+appDetailsSettingsLauncher.launch {
+  // 回调逻辑
 }
 ```
 
