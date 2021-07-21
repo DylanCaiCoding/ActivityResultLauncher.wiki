@@ -4,20 +4,21 @@ Kotlin | [Java](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/�
 
 用法只有简单的两步：
 
-### 1. 创建对应功能的 Launcher 对象
+### 1. 创建对应功能的启动器对象
 
-在 Activity 或 Fragment 创建对应的对象，需要注意创建对象的时机要在 `onStart()` 之前。
+在 `ComponentActivity` 或 `Fragment` 创建对应的对象，需要注意创建对象的时机要在 `onStart()` 之前。
 
-例如创建调用拍照的启动器：
+例如创建通用的启动器：
 
 ```kotlin
-private val takePictureLauncher = TakePictureLauncher(this)
+private val startActivityLauncher = StartActivityLauncher(this)
 ```
 
 提供以下默认的启动类：
 
 | 启动器 | 作用 |
 | --- | --- |
+| [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#完美替代-startActivityForResult) | 完美替代 `startActivityForResult()` |
 | [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求单个权限) | 请求单个权限 |
 | [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#请求多个权限) | 请求多个权限 |
 | [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开系统设置的-App-详情页) | 打开系统设置的 App 详情页 |
@@ -34,10 +35,19 @@ private val takePictureLauncher = TakePictureLauncher(this)
 | [OpenMultipleDocumentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#打开多个文档) | 打开多个文档 |
 | [OpenDocumentTreeLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#访问目录内容) | 访问目录内容 |
 | [PickContactLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#选择联系人) | 选择联系人 |
-| [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startActivityForResult) | 通用启动器，替代 `startActivityForResult()` |
 | [StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Kotlin)#替代-startIntentSender) | 替代 `startIntentSender()` |
 
 ### 2. 调用对应的 launch 方法
+
+#### 完美替代 startActivityForResult()
+
+```kotlin
+startActivityLauncher.launch(intent) { resultCode, data ->
+  if (resultCode == RESULT_OK) {
+    // 处理回调结果
+  }
+}
+```
 
 #### 请求单个权限
 
@@ -272,16 +282,6 @@ openDocumentTreeLauncher.launch { uri ->
 pickContactLauncher.launch { uri ->
   if (uri != null) {
     // 处理 uri
-  }
-}
-```
-
-#### 替代 startActivityForResult()
-
-```kotlin
-startActivityLauncher.launch(intent) { resultCode, data ->
-  if (resultCode == RESULT_OK) {
-    // 处理回调结果
   }
 }
 ```
