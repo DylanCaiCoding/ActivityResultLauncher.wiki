@@ -14,26 +14,28 @@
 private final TakePictureLauncher takePictureLauncher = new TakePictureLauncher(this);
 ```
 
-提供以下 Launcher 类：
+提供以下默认的启动类：
 
-- [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求单个权限) —— 请求单个权限
-- [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求多个权限) —— 请求多个权限
-- [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开系统设置的-App-详情页) —— 打开系统设置的 App 详情页
-- [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照预览) —— 调用系统相机拍照预览，只返回 Bitmap
-- [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照) —— 调用系统相机拍照
-- [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#录像) —— 调用系统相机录像
-- [PickContentLauncher, GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择单个图片或视频) —— 选择单个图片或视频，已适配 Android 10
-- [GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择多个图片或视频) —— 选择多个图片或视频，已适配 Android 10
-- [CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#裁剪图片) —— 裁剪图片，已适配 Android 11
-- [EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开蓝牙) —— 打开蓝牙
-- [EnableLocationLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开定位) —— 打开定位
-- [CreateDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#创建文档) —— 创建文档
-- [OpenDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开单个文档) —— 打开单个文档
-- [OpenMultipleDocumentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开多个文档) —— 打开多个文档
-- [OpenDocumentTreeLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#访问目录内容) —— 访问目录内容
-- [PickContactLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择联系人) —— 选择联系人
-- [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#替代-startActivityForResult) —— 替代 `startActivityForResult()`
-- [StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#替代-startIntentSender) —— 替代 `startIntentSender()`
+| 启动器 | 作用 |
+| --- | --- |
+| [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求单个权限) | 请求单个权限 |
+| [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求多个权限) | 请求多个权限 |
+| [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开系统设置的-App-详情页) | 打开系统设置的 App 详情页 |
+| [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照预览) | 调用系统相机拍照预览，只返回 Bitmap |
+| [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照) | 调用系统相机拍照 |
+| [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#录像) | 调用系统相机录像 |
+| [PickContentLauncher, GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择单个图片或视频) | 选择单个图片或视频，已适配 Android 10 |
+| [GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择多个图片或视频) | 选择多个图片或视频，已适配 Android 10 |
+| [CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#裁剪图片) | 裁剪图片，已适配 Android 11 |
+| [EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开蓝牙) | 打开蓝牙 |
+| [EnableLocationLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开定位) | 打开定位 |
+| [CreateDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#创建文档) | 创建文档 |
+| [OpenDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开单个文档) | 打开单个文档 |
+| [OpenMultipleDocumentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开多个文档) | 打开多个文档 |
+| [OpenDocumentTreeLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#访问目录内容) | 访问目录内容 |
+| [PickContactLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择联系人) | 选择联系人 |
+| [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#替代-startActivityForResult) | 通用启动器，替代 `startActivityForResult()` |
+| [StartIntentSenderLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#替代-startIntentSender) | 替代 `startIntentSender()` |
 
 ### 2. 调用对应的 launch 方法
 
