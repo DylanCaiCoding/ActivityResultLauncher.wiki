@@ -6,7 +6,7 @@
 
 ### 1. 创建对应功能的 Launcher 对象
 
-在 Activity 或 Fragment 创建对应的对象，需要注意创建对象的时机要在 `onStart()` 之前。
+在 `ComponentActivity` 或 `Fragment` 创建对应的对象，需要注意创建对象的时机要在 `onStart()` 之前。
 
 例如创建调用通用的启动器：
 
@@ -19,15 +19,15 @@ private final StartActivityLauncher startActivityLauncher = new StartActivityLau
 | 启动器 | 作用 |
 | --- | --- |
 | [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#完美替代-startActivityForResult) | 完美替代 `startActivityForResult()` |
-| [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求单个权限) | 请求单个权限 |
-| [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求多个权限) | 请求多个权限 |
-| [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开系统设置的-App-详情页) | 打开系统设置的 App 详情页 |
 | [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照预览) | 调用系统相机拍照预览，只返回 Bitmap |
 | [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照) | 调用系统相机拍照 |
 | [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#录像) | 调用系统相机录像 |
 | [PickContentLauncher, GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择单个图片或视频) | 选择单个图片或视频，已适配 Android 10 |
 | [GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择多个图片或视频) | 选择多个图片或视频，已适配 Android 10 |
 | [CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#裁剪图片) | 裁剪图片，已适配 Android 11 |
+| [RequestPermissionLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求单个权限) | 请求单个权限 |
+| [RequestMultiplePermissionsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#请求多个权限) | 请求多个权限 |
+| [AppDetailsSettingsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开系统设置的-App-详情页) | 打开系统设置的 App 详情页 |
 | [EnableBluetoothLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开蓝牙) | 打开蓝牙 |
 | [EnableLocationLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#打开定位) | 打开定位 |
 | [CreateDocumentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#创建文档) | 创建文档 |
@@ -46,49 +46,6 @@ startActivityLauncher.launch(intent, (resultCode, data) -> {
   if (resultCode == RESULT_OK) {
     // 处理回调结果
   }
-});
-```
-
-#### 请求单个权限
-
-```java
-requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION,
-  () -> {
-    // 已同意
-  },
-  (settingsLauncher) -> {
-    // 拒绝且不再询问，可引导用户到设置里授权该权限
-  },
-  () -> {
-    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
-  }
-);
-```
-
-#### 请求多个权限
-
-```java
-requestMultiplePermissionsLauncher.launch(
-  Manifest.permission.ACCESS_FINE_LOCATION,
-  Manifest.permission.READ_EXTERNAL_STORAGE,
-  () -> {
-    // 已全部同意
-  },
-  (list, settingsLauncher) -> {
-    // 拒绝且不再询问，可引导用户到设置里授权该权限
-  },
-  (list) -> {
-    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
-  }
-);
-```
-
-#### 打开系统设置的 App 详情页
-
-```java
-// appDetailsSettingsLauncher.launch();
-appDetailsSettingsLauncher.launch(() -> {
-  // 回调逻辑
 });
 ```
 
@@ -200,6 +157,49 @@ cropPictureLauncher.launch((uri, file) -> {
   if (uri != null && file != null) {
     // 上传或取消等操作后建议把文件删除，调用 file.delete()
   }
+});
+```
+
+#### 请求单个权限
+
+```java
+requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION,
+  () -> {
+    // 已同意
+  },
+  (settingsLauncher) -> {
+    // 拒绝且不再询问，可引导用户到设置里授权该权限
+  },
+  () -> {
+    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
+  }
+);
+```
+
+#### 请求多个权限
+
+```java
+requestMultiplePermissionsLauncher.launch(
+  Manifest.permission.ACCESS_FINE_LOCATION,
+  Manifest.permission.READ_EXTERNAL_STORAGE,
+  () -> {
+    // 已全部同意
+  },
+  (list, settingsLauncher) -> {
+    // 拒绝且不再询问，可引导用户到设置里授权该权限
+  },
+  (list) -> {
+    // （可选）拒绝了一次，可弹框解释为什么要获取该权限
+  }
+);
+```
+
+#### 打开系统设置的 App 详情页
+
+```java
+// appDetailsSettingsLauncher.launch();
+appDetailsSettingsLauncher.launch(() -> {
+  // 回调逻辑
 });
 ```
 
