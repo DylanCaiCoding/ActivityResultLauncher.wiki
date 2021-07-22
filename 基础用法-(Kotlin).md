@@ -167,7 +167,7 @@ getMultipleContentsLauncher.launchForImage(
 #### 裁剪图片
 
 ```kotlin
-cropPictureLauncher.launch { uri, file ->
+cropPictureLauncher.launch(inputUri) { uri, file ->
   if (uri != null && file != null) {
     // 上传或取消等操作后建议把文件删除，调用 file.delete()
   }
