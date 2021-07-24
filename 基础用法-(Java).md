@@ -19,9 +19,9 @@ private final StartActivityLauncher startActivityLauncher = new StartActivityLau
 | 启动器 | 作用 |
 | --- | --- |
 | [StartActivityLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#完美替代-startActivityForResult) | 完美替代 `startActivityForResult()` |
-| [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照预览) | 调用系统相机拍照预览，只返回 Bitmap |
-| [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照) | 调用系统相机拍照 |
-| [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#录像) | 调用系统相机录像 |
+| [TakePicturePreviewLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照预览) | 调用系统相机拍照预览，返回 Bitmap |
+| [TakePictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#拍照) | 调用系统相机拍照，返回 Uri |
+| [TakeVideoLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#录像) | 调用系统相机录像，返回 Uri |
 | [PickContentLauncher, GetContentLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择单个图片或视频) | 选择单个图片或视频，已适配 Android 10 |
 | [GetMultipleContentsLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#选择多个图片或视频) | 选择多个图片或视频，已适配 Android 10 |
 | [CropPictureLauncher](https://github.com/DylanCaiCoding/ActivityResultLauncher/wiki/基础用法-(Java)#裁剪图片) | 裁剪图片，已适配 Android 11 |
@@ -66,18 +66,18 @@ takePicturePreviewLauncher.launch((bitmap) -> {
 调用系统相机拍照，保存到应用缓存目录：
 
 ```java
-takePictureLauncher.launch((uri, file) -> {
-  if (uri != null && file != null) {
-    // 上传或取消等操作后建议把文件删除，调用 file.delete()
+takePictureLauncher.launch((uri) -> {
+  if (uri != null) {
+    // 拍照成功，上传或取消等操作后建议把缓存文件删除
   }
 });
 ```
 
-如果需要拍照保存到系统相册：
+保存到系统相册：
+
 ```java
-Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, new ContentValues());
-takePictureLauncher.launch(uri, (takeSuccess) -> {
-  if (takeSuccess) {
+takePictureLauncher.launchForMediaImage ((uri) -> {
+  if (uri != null) {
     // 拍照成功
   }
 });
@@ -88,21 +88,18 @@ takePictureLauncher.launch(uri, (takeSuccess) -> {
 调用系统相机录像，保存到应用缓存目录：
 
 ```java
-takeVideoLauncher.launch((uri, file) -> {
-  if (uri != null && file != null) {
-    // 上传或取消等操作后建议把文件删除，调用 file.delete()
-  }
+takeVideoLauncher.launch((uri) -> {
+  if (uri != null) {
+    // 录像成功，上传或取消等操作后建议把缓存文件删除
 });
 ```
 
 如果需要录像保存到系统相册：
 
 ```java
-Uri uri = getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, new ContentValues());
-takeVideoLauncher.launch(uri, (takeSuccess) -> {
-  if (takeSuccess) {
+takeVideoLauncher.launchForMediaVideo((uri) -> {
+  if (uri != null) {
     // 录像成功
-  }
 });
 ```
 
@@ -114,9 +111,9 @@ takeVideoLauncher.launch(uri, (takeSuccess) -> {
 
 ```java
 getContentLauncher.launchForImage(
-  (uri, file) -> {
-    if (uri != null && file != null) {
-      // 上传文件等操作后建议把文件删除，调用 file.delete()
+  (uri) -> {
+    if (uri != nul) {
+      // 处理 uri
     }
   },
   (settingsLauncher) -> {
@@ -136,9 +133,9 @@ getContentLauncher.launchForImage(
 
 ```java
 getMultipleContentsLauncher.launchForImage(
-  (uris, files) -> {
-    if (files.size() > 0) {
-      // 上传文件等操作后建议把文件删除，调用 file.delete()
+  (uris) -> {
+    if (uris.size() > 0) {
+      // 处理 uri 列表
     }
   },
   (settingsLauncher) -> {
@@ -153,9 +150,9 @@ getMultipleContentsLauncher.launchForImage(
 #### 裁剪图片
 
 ```java
-cropPictureLauncher.launch(inputUri, (uri, file) -> {
-  if (uri != null && file != null) {
-    // 上传或取消等操作后建议把文件删除，调用 file.delete()
+cropPictureLauncher.launch(inputUri, (uri) -> {
+  if (uri != null) {
+    // 处理 uri
   }
 });
 ```
