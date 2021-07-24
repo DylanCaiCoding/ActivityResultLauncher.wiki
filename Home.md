@@ -33,7 +33,7 @@ allprojects {
 
 ```groovy
 dependencies {
-    implementation 'com.github.DylanCaiCoding:ActivityResultLauncher:1.0.0-beta'
+    implementation 'com.github.DylanCaiCoding:ActivityResultLauncher:1.0.1'
 }
 ```
 
